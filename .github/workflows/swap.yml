@@ -24,6 +24,7 @@ jobs:
 
       - name: install
         run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
           git clone --depth 1 https://github.com/facefusion/facefusion
           cd facefusion
           python install.py default --skip-conda
