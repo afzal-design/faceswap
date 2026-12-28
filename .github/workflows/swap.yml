@@ -40,7 +40,6 @@ jobs:
             --source-paths "../jobs/${{ inputs.job }}/source.jpg" \
             --target-path "../jobs/${{ inputs.job }}/target.jpg" \
             --output-path "../results/${{ inputs.job }}.png" \
-            --output-image-resolution 1280x1280 \
             --execution-providers cpu
 
       - name: commit
