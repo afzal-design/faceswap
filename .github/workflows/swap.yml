@@ -14,7 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
+        with:
+          python-version: '3.12'
 
       - uses: actions/cache@v4
         with:
@@ -25,7 +26,7 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/facefusion/facefusion
           cd facefusion
-          --skip-conda
+          python install.py default --skip-conda
 
       - name: swap
         run: |
@@ -45,6 +46,7 @@ jobs:
         run: |
           git config user.name bot
           git config user.email bot@users.noreply.github.com
+          git pull --rebase origin main || true
           git add "results/${{ inputs.job }}.png"
           git commit -m "result ${{ inputs.job }}"
           git push
