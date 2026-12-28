@@ -31,15 +31,16 @@ jobs:
 
       - name: swap
         run: |
+          mkdir -p results
           cd facefusion
           python facefusion.py headless-run \
             --processors face_swapper face_enhancer \
             --face-swapper-model "${{ inputs.model }}" \
             --face-enhancer-model gpen_bfr_512 \
             --face-enhancer-blend 80 \
-            --source-paths "../jobs/${{ inputs.job }}/source.jpg" \
-            --target-path "../jobs/${{ inputs.job }}/target.jpg" \
-            --output-path "../results/${{ inputs.job }}.png" \
+            --source-paths "${{ github.workspace }}/jobs/${{ inputs.job }}/source.jpg" \
+            --target-path "${{ github.workspace }}/jobs/${{ inputs.job }}/target.jpg" \
+            --output-path "${{ github.workspace }}/results/${{ inputs.job }}.png" \
             --execution-providers cpu
 
       - name: commit
